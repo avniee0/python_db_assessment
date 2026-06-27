@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Profile List</title>
+</head>
+<body>
+
+<h1>User Profiles</h1>
+
+<a href="{% url 'create_profile' %}">
+    Add Profile
+</a>
+
+<ul>
+    {% for profile in profiles %}
+        <li>
+            Username: {{ profile.username }}
+            |
+            Age: {{ profile.age }}
+            |
+            Public: {{ profile.is_public }}
+        </li>
+    {% empty %}
+        <li>No Profiles Found</li>
+    {% endfor %}
+</ul>
+
+</body>
+</html>

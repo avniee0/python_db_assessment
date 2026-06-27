@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Profiles</title>
+</head>
+
+<body>
+
+<h1>All Profiles</h1>
+
+<a href="/create/">Create Profile</a>
+
+<br><br>
+
+<a href="/export/">Download CSV</a>
+
+<br><br>
+
+<table border="1">
+
+<tr>
+
+<th>Username</th>
+
+<th>Age</th>
+
+<th>Email</th>
+
+<th>Bio</th>
+
+<th>Public</th>
+
+<th>Edit</th>
+
+</tr>
+
+{% for profile in profiles %}
+
+<tr>
+
+<td>{{ profile.username }}</td>
+
+<td>{{ profile.age }}</td>
+
+<td>{{ profile.email }}</td>
+
+<td>{{ profile.bio }}</td>
+
+<td>{{ profile.is_public }}</td>
+
+<td>
+
+<a href="/edit/{{ profile.id }}/">
+
+Edit
+
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+</table>
+</body>
+</html>
